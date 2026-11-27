@@ -1,0 +1,167 @@
+[
+ {
+  "id": "GAICD_315360_hard",
+  "name": "Photo 1",
+  "reason": "To add space on the right and bottom gives the rightmost duck, which the right edge currently cuts through, room to sit fully inside the frame. Because all the ducks face left, the added room on the right lets the line of ducks trail off naturally instead of being clipped. To add space on the bottom gives the grass more depth beneath the ducks, so the row of ducks in front of the red door and gray shingle wall feels grounded and less cramped.",
+  "panels": {
+   "input": {
+    "file": "compare/GAICD_315360_hard_input.jpg",
+    "w": 732,
+    "h": 488
+   },
+   "gt": {
+    "file": "compare/GAICD_315360_hard_gt.jpg",
+    "w": 1024,
+    "h": 683,
+    "T": 1,
+    "R": 33,
+    "B": 39,
+    "L": 7,
+    "iou": null
+   },
+   "ours": {
+    "file": "compare/GAICD_315360_hard_ours.jpg",
+    "w": 1025,
+    "h": 683,
+    "T": 1,
+    "R": 38,
+    "B": 39,
+    "L": 2,
+    "iou": 0.93,
+    "align": 0.9939
+   },
+   "opus": {
+    "file": "compare/GAICD_315360_hard_opus.jpg",
+    "w": 1025,
+    "h": 634,
+    "T": 25,
+    "R": 30,
+    "B": 5,
+    "L": 10,
+    "iou": 0.62,
+    "align": 0.9986
+   },
+   "unic": {
+    "file": "compare/GAICD_315360_hard_unic.jpg",
+    "w": 836,
+    "h": 488,
+    "T": 0,
+    "R": 14,
+    "B": 0,
+    "L": 0,
+    "iou": 0.58,
+    "align": 0.9969
+   }
+  }
+ },
+ {
+  "id": "PICD_020563_easy",
+  "name": "Photo 2",
+  "reason": "To add space on the bottom and left gives the hiker, who sits in the lower left, room to breathe instead of being pressed into the corner. More rocky ground below the boots would let the rocky ridge continue beneath the hiker, while more open sky to the left would balance the large cloudy sky already filling the top and right. The diagonal ridge line rising toward the right edge would then lead the eye from the hiker across the scene.",
+  "panels": {
+   "input": {
+    "file": "compare/PICD_020563_easy_input.jpg",
+    "w": 1400,
+    "h": 928
+   },
+   "gt": {
+    "file": "compare/PICD_020563_easy_gt.jpg",
+    "w": 1400,
+    "h": 928,
+    "T": 1,
+    "R": 0,
+    "B": 37,
+    "L": 38,
+    "iou": null
+   },
+   "ours": {
+    "file": "compare/PICD_020563_easy_ours.jpg",
+    "w": 1400,
+    "h": 928,
+    "T": 1,
+    "R": 1,
+    "B": 39,
+    "L": 39,
+    "iou": 0.97,
+    "align": 0.9943
+   },
+   "opus": {
+    "file": "compare/PICD_020563_easy_opus.jpg",
+    "w": 1400,
+    "h": 936,
+    "T": 2,
+    "R": 5,
+    "B": 12,
+    "L": 8,
+    "iou": 0.62,
+    "align": 0.9957
+   },
+   "unic": {
+    "file": "compare/PICD_020563_easy_unic.jpg",
+    "w": 1400,
+    "h": 931,
+    "T": 0,
+    "R": 0,
+    "B": 0,
+    "L": 0,
+    "iou": 0.53,
+    "align": 0.9957
+   }
+  }
+ },
+ {
+  "id": "GAICD_462746_medium",
+  "name": "Photo 3",
+  "reason": "To add space on the right and bottom gives the cabin room it currently lacks, since the bottom edge cuts through its porch and the right edge sits close to the roof eave. Adding space on the bottom lets the porch finish naturally, while adding space on the right gives the eave breathing room. The cabin then sits less tightly in the lower right, and the cloudy sky, lake, and bare trees on the left balance it.",
+  "panels": {
+   "input": {
+    "file": "compare/GAICD_462746_medium_input.jpg",
+    "w": 730,
+    "h": 410
+   },
+   "gt": {
+    "file": "compare/GAICD_462746_medium_gt.jpg",
+    "w": 1024,
+    "h": 576,
+    "T": 2,
+    "R": 37,
+    "B": 39,
+    "L": 3,
+    "iou": null
+   },
+   "ours": {
+    "file": "compare/GAICD_462746_medium_ours.jpg",
+    "w": 1007,
+    "h": 566,
+    "T": 1,
+    "R": 25,
+    "B": 37,
+    "L": 13,
+    "iou": 0.84,
+    "align": 0.9962
+   },
+   "opus": {
+    "file": "compare/GAICD_462746_medium_opus.jpg",
+    "w": 890,
+    "h": 512,
+    "T": 3,
+    "R": 18,
+    "B": 22,
+    "L": 4,
+    "iou": 0.75,
+    "align": 0.9988
+   },
+   "unic": {
+    "file": "compare/GAICD_462746_medium_unic.jpg",
+    "w": 818,
+    "h": 413,
+    "T": 0,
+    "R": 12,
+    "B": 1,
+    "L": 0,
+    "iou": 0.57,
+    "align": 0.9915
+   }
+  }
+ }
+]

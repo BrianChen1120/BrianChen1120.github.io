@@ -1,0 +1,46 @@
+{
+ "status": "final",
+ "asof": "2026-11-11",
+ "note": "Final, after the attention checks; 12 photos, 64 pairwise choices each. ANON, Opus and the constant expansion are cropped from one shared GPT Image 2.5 fill, so they differ only in the frame. B-T score: Bradley–Terry worth fitted on these four conditions (ANON, Ref., Opus, constant), normalized to sum to 1, higher is better; ANON 0.326. Pixel Auto Frame (Pixel-AF) has no B-T score: it brings its own fill, so a preference for it mixes frame and fill; it is compared with ANON as a whole system. 95% CI: bootstrap over participants and photos. p: sign test over participants, Holm-corrected over the four comparisons.",
+ "participants": 74,
+ "metric": "ANON preferred (% of pairs)",
+ "pairs": [
+  {
+   "vs": "Ref. (GT)",
+   "win": 53,
+   "ci": "41–65",
+   "p": "0.08 (n.s.)",
+   "persons": "45 / 74",
+   "photos": "8 / 11",
+   "bt": "0.257 [0.18, 0.36]"
+  },
+  {
+   "vs": "Constant expansion (same fill)",
+   "win": 67,
+   "ci": "58–76",
+   "p": "1.2e-11",
+   "persons": "62 / 69",
+   "photos": "10 / 12",
+   "bt": "0.160 [0.11, 0.22]"
+  },
+  {
+   "vs": "Claude Opus 5.5 (w/ ICL) (same fill)",
+   "win": 59,
+   "ci": "51–66",
+   "p": "9.2e-7",
+   "persons": "50 / 61",
+   "photos": "8 / 12",
+   "bt": "0.257 [0.19, 0.32]"
+  },
+  {
+   "vs": "Pixel-AF (whole system)",
+   "win": 79,
+   "ci": "72–86",
+   "p": "1.2e-18",
+   "persons": "72 / 74",
+   "photos": "12 / 12",
+   "bt": "–"
+  }
+ ],
+ "anon_bt": "0.326 [0.27, 0.39]"
+}

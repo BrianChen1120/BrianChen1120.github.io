@@ -1,0 +1,110 @@
+[
+ {
+  "i": 10,
+  "name": "venice",
+  "expansion": {
+   "top": 38.0,
+   "right": 1.0,
+   "bottom": 2.0,
+   "left": 39.0
+  },
+  "rationale": "To add space on the top and left gives the gondola, which is cut by the bottom edge and sits in the lower left, room to breathe, so it no longer feels pinned to the corner. More open sky above the domed basilica lets the faint horizon sit with air around it, while the added left side gives the cut building and the diagonal waterline room to continue. The gondola's bow points up and to the right, so the new space behind it balances the buildings and moored boats on the right.",
+  "box": [
+   0.2789115646258503,
+   0.27180232558139533,
+   0.9931972789115646,
+   0.9854651162790697
+  ],
+  "ar": 1.496
+ },
+ {
+  "i": 11,
+  "name": "hiker",
+  "expansion": {
+   "top": 1.0,
+   "right": 1.0,
+   "bottom": 39.0,
+   "left": 39.0
+  },
+  "rationale": "To add space on the bottom and left gives the hiker, who sits in the lower left, room to breathe instead of being pressed into the corner. More rocky ground below the boots would let the rocky ridge continue beneath the hiker, while more open sky to the left would balance the large cloudy sky already filling the top and right. The diagonal ridge line rising toward the right edge would then lead the eye from the hiker across the scene.",
+  "box": [
+   0.2784770295783512,
+   0.007119126720455624,
+   0.9927627438640655,
+   0.7214048410061699
+  ],
+  "ar": 1.508
+ },
+ {
+  "i": 12,
+  "name": "cabin",
+  "expansion": {
+   "top": 1.0,
+   "right": 25.0,
+   "bottom": 37.0,
+   "left": 13.0
+  },
+  "rationale": "To add space on the right and bottom gives the cabin room it currently lacks, since the bottom edge cuts through its porch and the right edge sits close to the roof eave. Adding space on the bottom lets the porch finish naturally, while adding space on the right gives the eave breathing room. The cabin then sits less tightly in the lower right, and the cloudy sky, lake, and bare trees on the left balance it.",
+  "box": [
+   0.09433962264150944,
+   0.007067137809187279,
+   0.8192651439920556,
+   0.7314487632508834
+  ],
+  "ar": 1.779
+ },
+ {
+  "i": 13,
+  "name": "mygo_anon",
+  "expansion": {
+   "top": 20.0,
+   "right": 1.0,
+   "bottom": 0.0,
+   "left": 19.0
+  },
+  "rationale": "To add space on the top and left gives the pink-haired girl room above her hair, which the top edge currently cuts through, so her head no longer feels cramped. It also lets the microphone on the left, now cut by the left edge, appear whole, and gives her winking face, turned slightly left, somewhere to look toward. The dark empty space already on the sides supports this, so the new area blends in naturally.",
+  "box": [
+   0.158203125,
+   0.16666666666666666,
+   0.9915364583333334,
+   1.0
+  ],
+  "ar": 1.778
+ },
+ {
+  "i": 14,
+  "name": "endfield_si",
+  "expansion": {
+   "top": 1.0,
+   "right": 1.0,
+   "bottom": 20.0,
+   "left": 20.0
+  },
+  "rationale": "To add space on the bottom and left gives the character room where the frame currently cuts through her legs and crowds her cape and arm. Her gaze points slightly left, so added space on the left gives her look somewhere to travel, while the building roofline along the left can continue naturally. Together, these additions let the green-haired figure sit more comfortably against the orange maple tree and the waterfall-covered cliffs.",
+  "box": [
+   0.16524216524216523,
+   0.0076726342710997444,
+   0.9914529914529915,
+   0.8350383631713555
+  ],
+  "ar": 1.795
+ },
+ {
+  "i": 8,
+  "name": "ft_06164_1",
+  "expansion": {
+   "top": 1.0,
+   "right": 80.0,
+   "bottom": 1.0,
+   "left": 1.0
+  },
+  "rationale": "To add space on the right gives the calico cat room in front of its face, since it looks right and its nose and tongue point that way. The right edge currently cuts through its head, ear and body, so the new area lets the whole cat sit inside the frame. It also lets the cat's gaze lead into the concrete wall instead of running into the edge.",
+  "box": [
+   0.005482918599746942,
+   0.009730538922155689,
+   0.5579924082665542,
+   0.9902694610778443
+  ],
+  "ar": 1.183
+ }
+]
