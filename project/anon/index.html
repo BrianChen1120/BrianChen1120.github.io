@@ -114,7 +114,7 @@ kbd.side.on,kbd.side:hover{background:var(--accent);color:#fff}
 @keyframes ring{0%{opacity:.9;transform:translate(var(--x1),var(--y1)) scale(.5)}100%{opacity:0;transform:translate(var(--x1),var(--y1)) scale(4)}}
 .intro.noanim *{transition:none!important;animation:none!important}
 .intro .ball{background:transparent;box-shadow:none;border-radius:14px;overflow:hidden} .intro .ball img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
-@media (max-width:720px){.intro .who{width:110px;height:110px}.intro .ball{width:40px;height:40px;font-size:.62rem}}
+@media (max-width:720px){.intro .who{width:96px;height:96px;right:-4px;bottom:-26px}.intro .ball{width:40px;height:40px;font-size:.62rem}}   /* [11-28] mascot inside the screen on phones */
 
 /* ---------- showcase: one scripted story per case (Brian's storyboard 11-06) ---------- */
 .showcase{background:var(--ink-900);color:var(--on-ink);padding:18px 0 56px}
@@ -139,7 +139,7 @@ kbd.side.on,kbd.side:hover{background:var(--accent);color:#fff}
 .steps .btns button{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;transition:border-color .2s,background .2s}
 .steps .btns button:hover{border-color:#fff;background:rgba(255,255,255,.08)} .steps .btns svg{width:16px;height:16px;fill:currentColor}
 .stage{position:relative;width:100%;aspect-ratio:16/9;max-height:min(62vh,520px);overflow:hidden}
-@media(max-width:720px){.stage{aspect-ratio:4/5} .step small{display:none} .step{padding:10px 8px}}
+@media(max-width:720px){.stage{aspect-ratio:2/3;max-height:none} .step small{display:none} .step{padding:10px 8px}}
 /* the canvas wrapper: clipped to the input box until beat 3 opens it */
 .cv{position:absolute;left:50%;top:50%;width:var(--cw);height:var(--ch);transform:translate(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px))) scale(var(--sc,1));transition:transform 1.4s var(--ease-out),opacity .5s}
 .cv .clip{position:absolute;inset:0;clip-path:inset(var(--it) var(--ir) var(--ib) var(--il));transition:clip-path 1.5s var(--ease-out);border-radius:4px;background:
@@ -176,7 +176,7 @@ kbd.side.on,kbd.side:hover{background:var(--accent);color:#fff}
 @keyframes blink{50%{opacity:0}}
 .show .ctl .credit{font-weight:500;color:var(--text-3)} .ctl{display:flex;align-items:center;justify-content:space-between;padding:7px 16px;font-size:.82rem;color:var(--on-ink-3);border-top:1px solid rgba(255,255,255,.06)}
 .show .ctl b{color:var(--on-ink-2);font-weight:600}
-@media(max-width:720px){.rat{right:50%;top:auto;bottom:6%;transform:translate(50%,12px);width:90%} .show.s-rat .rat{transform:translate(50%,0)}}
+@media(max-width:720px){.rat{left:5%;right:auto;width:90%;top:var(--rt,40%);bottom:auto;max-height:calc(100% - var(--rt,40%) - 10px);transform:translateY(12px)} .show.s-rat .rat{transform:none} .rat .txt{font-size:.8rem;line-height:1.42}}   /* [11-28] phone: card under the photo (was pushed off screen by the inline --rl) */
 
 /* ---------- sections ---------- */
 .section{padding:88px 0 0} .section.tinted{background:var(--paper-2);margin-top:88px;padding:72px 0 72px} .section.tinted + .section{padding-top:72px}
@@ -357,7 +357,7 @@ td.l{text-align:left} td .ci{white-space:nowrap}
 .tz-tabs,.appv-tabs{display:inline-flex;gap:6px;flex-wrap:wrap;justify-content:center}
 .tz-tabs button{padding:7px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:none;color:rgba(255,255,255,.8);font:inherit;font-weight:600;font-size:.88rem;cursor:pointer}
 .tz-tabs button:hover{border-color:#fff;color:#fff} .tz-tabs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.tz-stage img,.tz-stage video{display:block;width:100%;border-radius:14px;background:#000} .tz-stage video{aspect-ratio:16/9}
+.tz-stage img,.tz-stage video{display:block;width:100%;border-radius:14px;background:#000} .tz-stage video{aspect-ratio:16/9} @media(max-width:720px){.tz-stage img,.tz-stage video{border-radius:5px}}   /* [11-28] phone: big corners cut "(A)" */
 .appv{max-width:1040px;margin:0 auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
 #method{overflow-x:clip}   /* the mascot waits off-screen to the right */
 .appv-bar{display:flex;justify-content:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
@@ -670,8 +670,11 @@ function play(k,beat=0){clear(); si=(k+SC.length)%SC.length; cur=SC[si]; const c
   caseName.innerHTML=(LABEL[c.name]||c.name)+(CREDIT[c.name]?` <small class="credit">· ${CREDIT[c.name]}</small>`:""); const g=geometry(c); reset(c,g);
   const B1=()=>{setStep(0,2000); after(2000,B2)};
   const B2=()=>{const spans=prepText(c.rationale); const tdur=Math.ceil(spans.length/2)*9; setStep(1,tdur+2500);
-    const s2=Math.min(.46*g.W/g.bw,.8*g.H/g.bh,g.sc), pw=g.bw*s2, rw=Math.min(460,.4*g.W), gap=Math.max(28,.03*g.W), tot=pw+gap+rw, x0=(g.W-tot)/2;
-    cv.style.setProperty("--sc",s2); cv.style.setProperty("--dx",(x0+pw/2-g.W/2-g.ox*s2)+"px"); cv.style.setProperty("--dy",(-g.oy*s2)+"px"); $("#rat").style.setProperty("--rl",(x0+pw+gap)+"px"); $("#rat").style.setProperty("--rw",rw+"px"); show.classList.add("s-rat");
+    if(g.W<600){const s2=Math.min(.9*g.W/g.bw,.3*g.H/g.bh,g.sc), ph=g.bh*s2, top=.04*g.H;   // [11-28] phone: photo on top, card below
+      cv.style.setProperty("--sc",s2); cv.style.setProperty("--dx",(-g.ox*s2)+"px"); cv.style.setProperty("--dy",(top+ph/2-g.H/2-g.oy*s2)+"px"); $("#rat").style.setProperty("--rt",(top+ph+14)+"px");}
+    else{const s2=Math.min(.46*g.W/g.bw,.8*g.H/g.bh,g.sc), pw=g.bw*s2, rw=Math.min(460,.4*g.W), gap=Math.max(28,.03*g.W), tot=pw+gap+rw, x0=(g.W-tot)/2;
+    cv.style.setProperty("--sc",s2); cv.style.setProperty("--dx",(x0+pw/2-g.W/2-g.ox*s2)+"px"); cv.style.setProperty("--dy",(-g.oy*s2)+"px"); $("#rat").style.setProperty("--rl",(x0+pw+gap)+"px"); $("#rat").style.setProperty("--rw",rw+"px");}
+    show.classList.add("s-rat");
     after(400,()=>typeSpans(spans,9,()=>{show.classList.add("s-typed"); after(100,()=>show.classList.add("s-chips")); after(2100,B3)}));};
   const B3=(fromCard=true)=>{setStep(2,5600);
     if(fromCard){const pos=chipPos(g); show.classList.add("noanim"); pillsAt(c,"pos",pos); show.classList.add("s-pills"); chips.style.opacity=0; void show.offsetWidth; show.classList.remove("noanim");}
