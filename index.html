@@ -2235,6 +2235,11 @@
             target.classList.add('visible');
             target.classList.remove('above');
           }
+          target.classList.add('handoff-on');
+          target.querySelectorAll('.reveal-card:not(.visible)').forEach(function (c) {   // [12-01] 跳到區塊時卡片一起顯示，不等 observer
+            var y = layoutTop(target);
+            if (layoutTop(c) - y < window.innerHeight * 1.5) c.classList.add('visible');
+          });
           const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
           window.scrollTo({
             top: Math.max(0, layoutTop(target) - margin),
@@ -2353,6 +2358,26 @@
           });
         }, { threshold: 0.1 });
         cards.forEach(function (el) { cardObs.observe(el); });
+
+        // [12-01] 防呆：iOS Safari 在錨點平滑捲動時 IntersectionObserver 可能不觸發，卡片會停在 opacity:0（整區看起來是空的）。
+        // 捲動時（rAF 節流）與捲動停止後再檢查一次：已在視窗內的卡片/區塊直接顯示。
+        var pending = true, ticking = false;
+        function sweep() {
+          ticking = false;
+          var vh = window.innerHeight, left = 0;
+          document.querySelectorAll('.reveal:not(.visible), .reveal-card:not(.visible)').forEach(function (el) {
+            var r = el.getBoundingClientRect();
+            if (r.top < vh && r.bottom > 0) { el.classList.add('visible'); if (el.classList.contains('handoff')) el.classList.add('handoff-on'); }
+            else left++;
+          });
+          if (!left && pending) { pending = false; window.removeEventListener('scroll', onScroll); }
+        }
+        var idle = 0;
+        function onScroll() {
+          if (!ticking) { ticking = true; requestAnimationFrame(sweep); }
+          clearTimeout(idle); idle = setTimeout(sweep, 250);
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
 
         // Liquid Reflection：區塊交界進到視窗下 1/3 時播一次光帶 + 標題交接
         var handoffs = document.querySelectorAll('.handoff');
