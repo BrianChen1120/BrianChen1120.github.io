@@ -28,6 +28,7 @@
 *{box-sizing:border-box} html{scroll-behavior:smooth} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html,body{margin:0;padding:0;background:var(--paper);color:var(--text)}
 body{font-family:var(--font);line-height:1.7;font-size:16.5px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{overflow-x:clip}   /* [12-01] iOS Safari ignores body overflow-x:hidden -> page could slide sideways on phones */
 a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
 img,video{max-width:100%;display:block} button{font:inherit;color:inherit;cursor:pointer}
 .container{max-width:var(--container);margin:0 auto;padding:0 20px} .wide{max-width:var(--wide)}
@@ -291,7 +292,9 @@ td.l{text-align:left} td .ci{white-space:nowrap}
 .us-plot .g{position:absolute;left:0;right:0;border-top:1px dashed var(--line-strong)} .us-plot .g.half{border-top:1.5px dashed var(--red);opacity:.6}
 .us-bar{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center} .us-bar i{display:block;width:min(64px,70%);height:0;background:var(--ours,var(--accent));border-radius:6px 6px 0 0;transition:height 1.1s var(--ease-out)} .in .us-bar i,.us-chart.in .us-bar i{height:var(--h)}
 .us-bar b{position:absolute;bottom:calc(var(--h) + 6px);font-size:.95rem;font-weight:720;transition:bottom 1.1s var(--ease-out)} .us-bar small{position:absolute;bottom:calc(var(--h) + 26px);font-size:.72rem;color:var(--text-3);font-family:var(--mono);transition:bottom 1.1s var(--ease-out)}
-.us-x{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0 24px;margin-left:44px} .us-x span{text-align:center;font-size:.82rem;color:var(--text-2);line-height:1.3;padding:0 4px}
+.us-x{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:0 24px;margin-left:44px} .us-x span{text-align:center;font-size:.82rem;color:var(--text-2);line-height:1.3;padding:0 4px;min-width:0;overflow-wrap:anywhere}
+.us-plot{grid-template-columns:repeat(var(--n),minmax(0,1fr))} .us-bar small{white-space:nowrap;text-align:center;line-height:1.25}
+@media(max-width:620px){.us-chart{padding:16px 10px 8px} .us-plot{margin-left:30px;gap:0 8px} .us-plot .y{left:-30px;width:26px;font-size:.66rem} .us-x{margin-left:30px;gap:0 8px} .us-x span{font-size:.7rem;padding:0} .us-x .pre{display:none} .us-bar b{font-size:.85rem} .us-bar small{font-size:.6rem;bottom:calc(var(--h) + 24px)}}   /* [12-01] phone: labels fit inside the card */
 .pnl{margin:0;--h:260px} .pnl .img{height:var(--h);aspect-ratio:var(--ar);background-repeat:no-repeat;border-radius:8px;overflow:hidden;position:relative;box-shadow:0 0 0 2.5px var(--c,transparent)} @media(max-width:720px){.pnl{--h:150px}}
 .pnl figcaption{font-size:.82rem;padding:6px 2px 0;color:var(--text-2);max-width:100%} .pnl figcaption b{color:var(--c,var(--text));font-weight:700} .pnl figcaption small{display:block;font-family:var(--mono);font-size:.72rem;color:var(--text-3)}
 .guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none} .guides line{stroke:#fff;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.85;filter:drop-shadow(0 0 1px rgba(0,0,0,.8))} .guides line.q{stroke-dasharray:3 3} .guides line.d{stroke:#ffd166}
@@ -407,7 +410,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <div class="links">
     <a class="link-btn primary" href="https://arxiv.org/pdf/2611.37640" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l5 5v13H6z"/><path d="M14 3v6h6"/></svg>Paper</a>
     <a class="link-btn" href="https://arxiv.org/abs/2611.37640" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0z"/><path d="M12 4v16M4 12h16"/></svg>arXiv</a>
-    <a class="link-btn soon" title="Coming soon!"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>Code (Coming soon!)</a>
+    <a class="link-btn" href="https://github.com/BrianChen1120/ANON" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 5l-2 14"/></svg>Code</a>
   </div>
 
 </div></header>
@@ -726,7 +729,7 @@ const NOTES={summary:"Canvas IoU with 95% bootstrap CI, side MAE in percentage p
 function showBase(t){$("#tbBase").innerHTML=tableHTML(t==="summary"?summary():TB[t]); $("#noteBase").textContent=NOTES[t]}
 function showAbl(t){$("#tbAbl").innerHTML=tableHTML(t==="seeds"?SEEDS:TB[t]); $("#noteAbl").textContent=NOTES[t]}
 function userStudy(){const P=US.pairs, n=P.length; $("#usBadge").textContent=US.status==="final"?"":US.status; $("#noteUser").textContent=`${US.participants} participants. ${US.note}`;
-  $("#usChart").innerHTML=`<div class="us-plot" style="--n:${n}"><div class="y">${[0,25,50,75,100].map(v=>`<span style="bottom:${v}%">${v}</span>`).join("")}</div>${[25,50,75,100].map(v=>`<div class="g${v===50?' half':''}" style="bottom:${v}%"></div>`).join("")}${P.map(p=>`<div class="us-bar" style="--h:${p.win}%"><small>${p.p?"p = "+p.p:""}</small><b>${p.win}%</b><i></i></div>`).join("")}</div><div class="us-x" style="--n:${n}">${P.map(p=>`<span>ANON vs.<br>${esc(p.vs)}</span>`).join("")}</div>`;
+  $("#usChart").innerHTML=`<div class="us-plot" style="--n:${n}"><div class="y">${[0,25,50,75,100].map(v=>`<span style="bottom:${v}%">${v}</span>`).join("")}</div>${[25,50,75,100].map(v=>`<div class="g${v===50?' half':''}" style="bottom:${v}%"></div>`).join("")}${P.map(p=>`<div class="us-bar" style="--h:${p.win}%"><small>${p.p?"p = "+esc(p.p).replace(" (n.s.)","<br>(n.s.)"):""}</small><b>${p.win}%</b><i></i></div>`).join("")}</div><div class="us-x" style="--n:${n}">${P.map(p=>`<span><em class="pre" style="font-style:normal">ANON </em>vs.<br>${esc(p.vs)}</span>`).join("")}</div>`;
   $("#usTable").innerHTML=tableHTML({head:["Condition","B-T score↑ (95% CI)","ANON preferred (pairs, 95% CI)","Photos won","Persons preferring ANON","p (per person, Holm)"],rows:P.map(p=>({cells:[{t:p.vs},{t:p.bt||"–"},{t:p.win+"%"+(p.ci?" ("+p.ci+")":"")},{t:p.photos||"–"},{t:p.persons||"–"},{t:p.p||"–"}]})).concat([{cells:[{t:"ANON (ours)"},{t:US.anon_bt||"–"},{t:"–"},{t:"–"},{t:"–"},{t:"–"}],ours:true}])});
   const uio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$("#usChart").classList.add("in");uio.disconnect()}}),{threshold:.4}); uio.observe($("#usChart"));}
 $$(".seg[data-for]").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button"); if(!b) return; $$("button",sg).forEach(x=>x.classList.toggle("on",x===b)); const t=b.dataset.t, f=sg.dataset.for;
